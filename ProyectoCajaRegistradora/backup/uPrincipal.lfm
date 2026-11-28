@@ -1,0 +1,399 @@
+object frmPrincipal: TfrmPrincipal
+  Left = 106
+  Height = 574
+  Top = 453
+  Width = 1740
+  Caption = 'Sistema de Caja Registradora - Tienda'
+  ClientHeight = 574
+  ClientWidth = 1740
+  DesignTimePPI = 144
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  object grpProductos: TGroupBox
+    Left = 18
+    Height = 502
+    Top = 15
+    Width = 660
+    Caption = '1. Administracion de Productos (Catalogo)'
+    ClientHeight = 472
+    ClientWidth = 656
+    TabOrder = 0
+    object lblNombreProd: TLabel
+      Left = 18
+      Height = 25
+      Top = 12
+      Width = 178
+      Caption = 'Nombre del producto:'
+    end
+    object edtNombreProd: TEdit
+      Left = 18
+      Height = 33
+      Top = 42
+      Width = 402
+      TabOrder = 0
+    end
+    object lblPrecioProd: TLabel
+      Left = 438
+      Height = 25
+      Top = 12
+      Width = 89
+      Caption = 'Precio (Bs.):'
+    end
+    object edtPrecioProd: TEdit
+      Left = 438
+      Height = 33
+      Top = 42
+      Width = 195
+      TabOrder = 1
+    end
+    object btnAgregarProd: TButton
+      Left = 18
+      Height = 45
+      Top = 90
+      Width = 198
+      Caption = 'Agregar Producto'
+      TabOrder = 2
+      OnClick = btnAgregarProdClick
+    end
+    object btnModificarPrecio: TButton
+      Left = 228
+      Height = 45
+      Top = 90
+      Width = 198
+      Caption = 'Modificar Precio'
+      TabOrder = 3
+      OnClick = btnModificarPrecioClick
+    end
+    object btnEliminarProd: TButton
+      Left = 438
+      Height = 45
+      Top = 90
+      Width = 195
+      Caption = 'Eliminar Catalogo'
+      TabOrder = 4
+      OnClick = btnEliminarProdClick
+    end
+    object lblListaProd: TLabel
+      Left = 18
+      Height = 25
+      Top = 150
+      Width = 385
+      Caption = 'Catalogo registrado (Codigo | Producto | Precio):'
+    end
+    object lstProductos: TListBox
+      Left = 18
+      Height = 273
+      Top = 180
+      Width = 615
+      Font.Height = -18
+      Font.Name = 'Consolas'
+      ItemHeight = 0
+      ParentFont = False
+      TabOrder = 5
+      OnClick = lstProductosClick
+    end
+  end
+  object grpVentas: TGroupBox
+    Left = 672
+    Height = 502
+    Top = 15
+    Width = 952
+    Caption = '2. Realizacion de Ventas (Caja Actual)'
+    ClientHeight = 472
+    ClientWidth = 948
+    TabOrder = 1
+    object lblSelProducto: TLabel
+      Left = 18
+      Height = 25
+      Top = 12
+      Width = 274
+      Caption = 'Seleccionar producto del catalogo:'
+    end
+    object cmbProductoVenta: TComboBox
+      Left = 18
+      Height = 33
+      Top = 42
+      Width = 455
+      ItemHeight = 25
+      Style = csDropDownList
+      TabOrder = 0
+    end
+    object lblCantidadVenta: TLabel
+      Left = 531
+      Height = 25
+      Top = 12
+      Width = 78
+      Caption = 'Unidades:'
+    end
+    object edtCantidadVenta: TEdit
+      Left = 490
+      Height = 33
+      Top = 42
+      Width = 99
+      TabOrder = 1
+      Text = '1'
+    end
+    object btnAgregarAVenta: TButton
+      Left = 597
+      Height = 42
+      Top = 38
+      Width = 166
+      Caption = 'Agregar a Venta'
+      TabOrder = 2
+      OnClick = btnAgregarAVentaClick
+    end
+    object btnQuitarDeVenta: TButton
+      Left = 770
+      Height = 42
+      Top = 38
+      Width = 166
+      Caption = 'Quitar de Venta'
+      TabOrder = 3
+      OnClick = btnQuitarDeVentaClick
+    end
+    object lblDetalleActual: TLabel
+      Left = 18
+      Height = 25
+      Top = 96
+      Width = 298
+      Caption = 'Productos en la venta en preparacion:'
+    end
+    object lstVentaActual: TListBox
+      Left = 18
+      Height = 279
+      Top = 126
+      Width = 570
+      Font.Height = -18
+      Font.Name = 'Consolas'
+      ItemHeight = 0
+      ParentFont = False
+      TabOrder = 4
+    end
+    object btnLimpiarVenta: TButton
+      Left = 18
+      Height = 42
+      Top = 414
+      Width = 278
+      Caption = 'Vaciar Venta Actual'
+      TabOrder = 5
+      OnClick = btnLimpiarVentaClick
+    end
+    object lblTotalVenta: TLabel
+      Left = 616
+      Height = 36
+      Top = 114
+      Width = 185
+      Caption = 'TOTAL: Bs. 0.00'
+      Font.Height = -26
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblMetodoPago: TLabel
+      Left = 616
+      Height = 25
+      Top = 165
+      Width = 140
+      Caption = 'Metodo de pago:'
+    end
+    object rbEfectivo: TRadioButton
+      Left = 616
+      Height = 29
+      Top = 195
+      Width = 87
+      Caption = 'Efectivo'
+      Checked = True
+      TabOrder = 6
+      TabStop = True
+      OnClick = MetodoPagoClick
+    end
+    object rbTransferencia: TRadioButton
+      Left = 769
+      Height = 29
+      Top = 195
+      Width = 128
+      Caption = 'Transferencia'
+      TabOrder = 7
+      OnClick = MetodoPagoClick
+    end
+    object lblMontoRecibido: TLabel
+      Left = 616
+      Height = 25
+      Top = 240
+      Width = 256
+      Caption = 'Efectivo recibido del cliente (Bs.):'
+    end
+    object edtMontoRecibido: TEdit
+      Left = 608
+      Height = 33
+      Top = 270
+      Width = 328
+      TabOrder = 8
+      OnChange = edtMontoRecibidoChange
+    end
+    object lblCambio: TLabel
+      Left = 624
+      Height = 28
+      Top = 318
+      Width = 156
+      Caption = 'Cambio: Bs. 0.00'
+      Font.Height = -20
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object btnConfirmarVenta: TButton
+      Left = 608
+      Height = 84
+      Top = 372
+      Width = 328
+      Caption = 'CONFIRMAR Y REGISTRAR VENTA'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 9
+      OnClick = btnConfirmarVentaClick
+    end
+  end
+  object grpHistorial: TGroupBox
+    Left = 16
+    Height = 528
+    Top = 496
+    Width = 846
+    Caption = '3. Historial de Ventas y Anulaciones'
+    ClientHeight = 498
+    ClientWidth = 842
+    TabOrder = 2
+    object lblListaHistorial: TLabel
+      Left = 18
+      Height = 25
+      Top = 9
+      Width = 472
+      Caption = 'Ventas registradas (seleccione una para ver detalle o anular):'
+    end
+    object lstHistorial: TListBox
+      Left = 18
+      Height = 189
+      Top = 39
+      Width = 810
+      Font.Height = -18
+      Font.Name = 'Consolas'
+      ItemHeight = 0
+      ParentFont = False
+      TabOrder = 0
+      OnClick = lstHistorialClick
+    end
+    object lblDetalleHistorial: TLabel
+      Left = 18
+      Height = 25
+      Top = 240
+      Width = 254
+      Caption = 'Detalle de la venta seleccionada:'
+    end
+    object memDetalleVenta: TMemo
+      Left = 18
+      Height = 153
+      Top = 261
+      Width = 575
+      Font.Height = -18
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 1
+    end
+    object btnAnularVenta: TButton
+      Left = 609
+      Height = 49
+      Top = 261
+      Width = 215
+      Caption = 'Deshacer Venta'
+      TabOrder = 2
+      OnClick = btnAnularVentaClick
+    end
+    object lblNotaAnular: TLabel
+      Left = 609
+      Height = 80
+      Top = 322
+      Width = 207
+      AutoSize = False
+      Caption = 'Permite anular cualquier venta vigente de la jornada abierta y actualiza los ingresos.'
+      WordWrap = True
+    end
+  end
+  object grpCierre: TGroupBox
+    Left = 864
+    Height = 528
+    Top = 496
+    Width = 736
+    Caption = '4. Cierre de Ventas del Dia (Jornadas)'
+    ClientHeight = 498
+    ClientWidth = 732
+    TabOrder = 3
+    OnClick = grpCierreClick
+    object lblJornadaActual: TLabel
+      Left = 18
+      Height = 25
+      Top = 18
+      Width = 222
+      Caption = 'Jornada abierta actual: #1'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object btnResumenActual: TButton
+      Left = 285
+      Height = 45
+      Top = 6
+      Width = 216
+      Caption = 'Ver Resumen Actual'
+      TabOrder = 0
+      OnClick = btnResumenActualClick
+    end
+    object btnCerrarJornada: TButton
+      Left = 512
+      Height = 45
+      Top = 6
+      Width = 213
+      Caption = 'Cerrar Jornada del Dia'
+      TabOrder = 1
+      OnClick = btnCerrarJornadaClick
+    end
+    object lblCierresAnt: TLabel
+      Left = 18
+      Height = 25
+      Top = 60
+      Width = 454
+      Caption = 'Cierres diarios guardados (seleccione uno para consultar):'
+    end
+    object lstCierres: TListBox
+      Left = 18
+      Height = 114
+      Top = 87
+      Width = 683
+      Font.Height = -18
+      Font.Name = 'Consolas'
+      ItemHeight = 0
+      ParentFont = False
+      TabOrder = 2
+      OnClick = lstCierresClick
+    end
+    object lblDetalleCierre: TLabel
+      Left = 18
+      Height = 25
+      Top = 212
+      Width = 370
+      Caption = 'Resumen de ingresos y detalle de operaciones:'
+    end
+    object memResumenCierre: TMemo
+      Left = 18
+      Height = 181
+      Top = 236
+      Width = 683
+      Font.Height = -18
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 3
+    end
+  end
+end

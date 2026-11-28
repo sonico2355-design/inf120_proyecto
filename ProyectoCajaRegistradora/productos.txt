@@ -1,0 +1,8 @@
+2
+4
+P001
+Coca Cola Peque
+14.00
+P004
+A\ce
+10.00
